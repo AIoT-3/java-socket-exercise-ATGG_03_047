@@ -73,6 +73,7 @@ public class PortScanner {
             // TODO#1-1: try-with-resources를 이용해 소켓 생성하고, 정상적으로 연결될 경우 포트를 저장합니다.
             try (Socket socket = new Socket(host, port)){
                 portList.add(port);
+                System.out.println("오픈 포트를 찾기" + port);
             } catch (IOException ignore) {
             }
         }
