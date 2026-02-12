@@ -12,6 +12,8 @@
 
 package com.nhnacademy.server.method.response;
 
+import java.util.Objects;
+
 public interface Response {
 
     String getMethod();
@@ -27,7 +29,9 @@ public interface Response {
          * true
          * - getMethod()를 이용해서 구현하세요.
          */
-        return false;
+
+        // getMethod()의 반환값이 파라미터 method와 같은지 비교
+        return Objects.equals(getMethod(), method);
     }
 
 }

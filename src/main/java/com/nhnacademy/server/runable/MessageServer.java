@@ -65,22 +65,27 @@ public class MessageServer implements Runnable {
                 while ((recvMessage = clientIn.readLine()) != null) {
                     System.out.println("[server]recv-message:" + recvMessage);
                     // TODO#1-10 MethodParser를 이용해서 recvMessage를 파싱 합니다.
-
-                    MethodParser.MethodAndValue methodAndValue = null;
+                    MethodParser.MethodAndValue methodAndValue = MethodParser.parse(recvMessage);
 
                     log.debug("method:{},value:{}", methodAndValue.getMethod(), methodAndValue.getValue());
 
                     // TODO#1-11 ResponseFactory를 이용해서 methodAndValue.getMethod()에 해당되는 response를
                     // 얻습니다.
                     Response response = null;
+                    try {
+                        response = ResponseFactory.getResponse(methodAndValue.getMethod());
+                    }catch (ResponseNotFoundException e){
+                        log.warn("리스폰스를 찾을 수 없습니다.{}",e.getMessage());
+                    }
+
 
                     String sendMessage;
                     if (Objects.nonNull(response)) {
                         // TODO#1-12 methodAndValue.getValue() 이용해서 response를 실행 합니다.
-                        sendMessage = null;
+                        sendMessage = response.execute(methodAndValue.getValue());
                     } else {
                         // TODO#1-13 response가 null 이면 sendMessage를 "{echo} method not found" 로 설정 합니다.
-                        sendMessage = "something";
+                        sendMessage = String.format("%s 메소드를 찾을 수 없습니다.",methodAndValue.getMethod());
                     }
                     out.println(sendMessage);
                     out.flush();

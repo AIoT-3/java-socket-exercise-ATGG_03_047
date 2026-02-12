@@ -14,6 +14,7 @@ package com.nhnacademy.server.method.parser;
 
 import org.apache.commons.lang3.StringUtils;
 
+import javax.swing.*;
 import java.util.Objects;
 
 public class MethodParser {
@@ -28,7 +29,16 @@ public class MethodParser {
          * - 파싱한 결과는 MethodAndValue로 반환 합니다.
          */
 
-        return null;
+        if (StringUtils.isEmpty(message)) {
+            return null;
+        }
+        // trim()을 사용하여 앞뒤 불필요한 공백 제거 후 분리
+        String[] parts = message.trim().split("\\s+",2);
+
+        String method = parts[0];
+        String value = parts.length > 1 ? parts[1] : "";
+
+        return new MethodAndValue(method,value);
     }
 
     public static class MethodAndValue {
@@ -37,18 +47,18 @@ public class MethodParser {
 
         public MethodAndValue(String method, String value) {
             // TODO#1-2 초기화 합니다.
-            this.method = null;
-            this.value = null;
+            this.method = method;
+            this.value = value;
         }
 
         public String getMethod() {
             // TODO#1-3 method 반환 하빈다.
-            return null;
+            return method;
         }
 
         public String getValue() {
             // TODO#1-4 value 반환 하빈다.
-            return null;
+            return value;
         }
     }
 }
