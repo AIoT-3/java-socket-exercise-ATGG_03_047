@@ -24,28 +24,30 @@ public class WorkerThreadPool {
 
     public WorkerThreadPool(Runnable runnable){
         //TODO#4-1 생성자를 초기화 합니다.
-
+        this(DEFAULT_POOL_SIZE,runnable);
     }
 
     public WorkerThreadPool(int poolSize, Runnable runnable) {
 
         //TODO#4-2 poolSize <1 or runnable isNull 다면 IllegalArgumentException이 발생합니다.
-
+        if(poolSize<1 || Objects.isNull(runnable)){
+            throw new IllegalArgumentException("poolsize는 0보다 커야합니다.");
+        }
         //TODO#4-3 poolSize, runnable 초기화 합니다.
-        this.poolSize = 0;
-        this.runnable = null;
+        this.poolSize = poolSize;
+        this.runnable = runnable;
 
         //TODO#4-4 workerThreads 초기화 합니다.
-        workerThreads = null;
+        workerThreads = new Thread[poolSize];
 
         //TODO#4-5 initilizePool() 호출 합니다.
-
+        initilizePool();
     }
 
     private void initilizePool(){
         //TODO#4-6 runnable를 이용해서 thread를 생성 합니다.
         for(int i=0; i<poolSize; i++){
-            workerThreads[i] = null;
+            workerThreads[i] = new Thread(runnable);
         }
     }
 
