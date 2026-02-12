@@ -46,14 +46,13 @@ public class ReceivedMessageClient implements Runnable {
 
             //TODO#2-3 {inputStream, clientIn} 객체를 생성하세요
             try(InputStream inputStream = socket.getInputStream();
-                BufferedReader clientIn = new BufferedReader(new BufferedReader(inputStream));
+                BufferedReader clientIn = new BufferedReader(new InputStreamReader(inputStream));
             ){
 
                 String line;
                 //TODO#2-4 clientIn.readLine() 호출해서 message를 읽습니다.
                 while((line = clientIn.readLine())!=null){
                     log.debug("recv-message:{}",line);
-
                     //TODO#2-5 line(message)를 observer들을 관리하는 subject의 receiveMessage()를 호출 합니다., 즉 message 수신 event가 등록되었습니다.
                     subject.receiveMessage(line);
                 }
