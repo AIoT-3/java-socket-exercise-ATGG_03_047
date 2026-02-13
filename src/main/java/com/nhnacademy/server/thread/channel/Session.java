@@ -26,31 +26,32 @@ public class Session {
 
     public static void initializeSocket(Socket socket){
         //TODO#2-3 current thread 에 연결되어 있는 client Socket을 currentSocketLocal 변수에 설정 합니다.
-
+        currentSocketLocal.set(socket);
     }
 
     public static void initializeId(String id){
         //TODO#2-4 current thread에 연결되어 있는 client id를 currentIdLocal 변수에 설정 합니다.
-
+        currentIdLocal.set(id);
     }
 
     public static void reset(){
         //TODO#2-5 currentIdLocal, currentSocketLocal 초기화 합니다.
-
+        currentIdLocal.remove();
+        currentSocketLocal.remove();
     }
 
     public static Socket getCurrentSocket(){
         //TODO#2-6 current thread에 연결되어 있는 cleint Socket을 반환 합니다.
-        return null;
+        return currentSocketLocal.get();
     }
 
     public static String getCurrentId(){
         //TODO#2-6 current thread에 연결되어 있는 cleint id를 반환 합니다.
-        return null;
+        return currentIdLocal.get();
     }
 
     public static boolean isLogin(){
         //TODO#2-7 로그인 여부를 반환 합니다.
-        return false;
+        return Objects.nonNull(currentIdLocal.get());
     }
 }
