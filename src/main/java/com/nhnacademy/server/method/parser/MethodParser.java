@@ -45,5 +45,6 @@ public class MethodParser {
         public String getValue() {
             return value;
         }
+
     }
 }
