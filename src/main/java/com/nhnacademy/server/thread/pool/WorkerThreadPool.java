@@ -51,15 +51,21 @@ public class WorkerThreadPool {
         }
     }
 
-    public void start(){
+    public synchronized void start(){
         //TODO#4-7 workerThreads에 초가화된 모든 Thread를 start 합니다.
         //start()는 동기화 처리되어야 합니다.
-
+        for(Thread thread : workerThreads){
+            thread.start();
+        }
     }
 
-    public void stop(){
+    public synchronized void stop(){
         //TODO#4-8 interrupt()를 발생시켜,  thread를 종료시킵니다.
         //stop() 동기화 처리되어야 합니다.
-
+        for(Thread thread : workerThreads){
+            if(thread != null && thread.isAlive()){
+                thread.interrupt();
+            }
+        }
     }
 }
